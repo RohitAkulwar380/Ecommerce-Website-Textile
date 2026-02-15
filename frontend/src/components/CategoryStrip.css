@@ -1,0 +1,206 @@
+/* ══════════════════════════════════════════════════════════════
+   Category Filmstrip — REI Cedar + M3 Carousel inspired
+   Horizontal scrollable image cards with label overlay
+   ══════════════════════════════════════════════════════════════ */
+
+.category-strip {
+    padding: var(--space-10) 0 var(--space-8);
+    border-bottom: 1px solid var(--color-border);
+    overflow: hidden;
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.category-strip-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+}
+
+.category-eyebrow {
+    display: block;
+    font-family: var(--font-editorial);
+    font-size: var(--text-lg);
+    font-style: italic;
+    color: var(--color-accent);
+    margin-bottom: var(--space-1);
+}
+
+.category-strip-title {
+    font-size: var(--text-4xl);
+    color: var(--color-text);
+    letter-spacing: 0.05em;
+}
+
+/* ── Arrow Buttons ────────────────────────────────────────── */
+.category-arrows {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.cat-arrow-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-text);
+    transition: all var(--transition-base);
+    cursor: pointer;
+    background: transparent;
+}
+
+.cat-arrow-btn:hover:not(.disabled) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-surface);
+}
+
+.cat-arrow-btn.disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* ── Filmstrip Track ──────────────────────────────────────── */
+.category-filmstrip-wrapper {
+    width: 100%;
+    overflow: hidden;
+}
+
+.category-filmstrip {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: var(--space-2);
+    /* Allow peek of next card */
+    padding-right: var(--space-8);
+}
+
+.category-filmstrip::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Category Card ────────────────────────────────────────── */
+/* ── Category Card ────────────────────────────────────────── */
+.category-card {
+    flex: 0 0 calc((100% - 3 * var(--space-4)) / 4);
+    scroll-snap-align: start;
+    position: relative;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+    background-color: var(--color-bg);
+    border: 1px solid var(--color-border);
+}
+
+.category-card:hover {
+    transform: translateY(-4px);
+    background-color: var(--hover-color);
+    border-color: transparent;
+}
+
+/* Image area */
+.category-card-image {
+    width: 100%;
+    aspect-ratio: 3 / 4;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+}
+
+.category-icon {
+    color: var(--color-text-light);
+    transition: all 0.4s ease;
+    opacity: 0.8;
+}
+
+.category-card:hover .category-icon {
+    transform: scale(1.1);
+    color: var(--hover-text-color);
+    opacity: 1;
+}
+
+.category-product-img {
+    width: 85%;
+    height: 85%;
+    object-fit: contain;
+    transition: transform 0.4s ease, filter 0.4s ease;
+    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.05));
+}
+
+.category-card:hover .category-product-img {
+    transform: scale(1.1);
+    filter: drop-shadow(0 10px 20px rgba(0, 0, 0, 0.15));
+}
+
+/* Label overlay at bottom */
+.category-card-label {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: var(--space-6) var(--space-4) var(--space-4);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    transition: all 0.3s ease;
+}
+
+.category-card-name {
+    font-size: var(--text-xl);
+    font-weight: 500;
+    color: var(--color-text);
+    letter-spacing: 0.02em;
+    transition: color 0.3s ease;
+}
+
+.category-card-count {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    font-weight: 400;
+    transition: color 0.3s ease;
+}
+
+.category-card:hover .category-card-name {
+    color: var(--hover-text-color);
+}
+
+.category-card:hover .category-card-count {
+    color: var(--hover-text-color);
+    opacity: 0.8;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 1024px) {
+    .category-card {
+        flex: 0 0 calc((100% - 2 * var(--space-4)) / 3);
+    }
+}
+
+@media (max-width: 768px) {
+    .category-strip-title {
+        font-size: var(--text-2xl);
+    }
+
+    .category-card {
+        flex: 0 0 calc((100% - var(--space-4)) / 2);
+    }
+
+    .category-filmstrip {
+        padding-right: var(--space-4);
+    }
+}
+
+@media (max-width: 480px) {
+    .category-card {
+        flex: 0 0 75%;
+    }
+}

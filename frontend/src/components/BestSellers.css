@@ -1,0 +1,184 @@
+/* ══════════════════════════════════════════════════════════════
+   Best Sellers — Horizontal Scroll Carousel
+   Inspired by PetraTools "Most Wanted" section
+   ══════════════════════════════════════════════════════════════ */
+
+.bestsellers {
+    padding: var(--space-12) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+/* ── Header ───────────────────────────────────────────────── */
+.bestsellers-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-bottom: var(--space-6);
+}
+
+.bestsellers-eyebrow {
+    display: block;
+    font-size: var(--text-lg);
+    color: var(--color-accent);
+    margin-bottom: var(--space-2);
+}
+
+.bestsellers-title {
+    font-size: var(--text-5xl);
+    color: var(--color-text);
+    letter-spacing: 0.05em;
+}
+
+/* ── Arrow Buttons ────────────────────────────────────────── */
+.bestsellers-arrows {
+    display: flex;
+    gap: var(--space-2);
+}
+
+.arrow-btn {
+    width: 44px;
+    height: 44px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--color-border);
+    border-radius: 50%;
+    color: var(--color-text);
+    transition: all var(--transition-base);
+}
+
+.arrow-btn:hover:not(.disabled) {
+    border-color: var(--color-accent);
+    color: var(--color-accent);
+    background: var(--color-surface);
+}
+
+.arrow-btn.disabled {
+    opacity: 0.3;
+    cursor: default;
+}
+
+/* ── Scrollable Track ─────────────────────────────────────── */
+.bestsellers-track {
+    display: flex;
+    gap: var(--space-4);
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    padding-bottom: var(--space-2);
+}
+
+.bestsellers-track::-webkit-scrollbar {
+    display: none;
+}
+
+/* ── Best Seller Card ─────────────────────────────────────── */
+.bestseller-card {
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.bestseller-image-container {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: #f0f0f0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 4px;
+}
+
+.bestseller-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.bestseller-card:hover .bestseller-image {
+    transform: scale(1.05);
+}
+
+.bestseller-image-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    padding: 1rem;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.1), transparent);
+    opacity: 0;
+    transform: translateY(10px);
+    transition: all 0.3s ease;
+    display: flex;
+    justify-content: center;
+}
+
+.bestseller-card:hover .bestseller-image-overlay {
+    opacity: 1;
+}
+
+.bestseller-image-overlay .quick-add-btn {
+    transform: translateY(10px);
+}
+
+.bestseller-card:hover .quick-add-btn {
+    transform: translateY(0);
+}
+
+.bestseller-info {
+    padding: 0 var(--space-1);
+}
+
+.bestseller-rating {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    font-size: var(--text-sm);
+    color: var(--color-accent);
+    margin-bottom: var(--space-1);
+    font-weight: 600;
+}
+
+.bestseller-reviews {
+    color: var(--color-text-light);
+    font-weight: 400;
+}
+
+.bestseller-name {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 500;
+    color: var(--color-text);
+    margin-bottom: var(--space-1);
+}
+
+.bestseller-price {
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    color: var(--color-accent-dark);
+    font-weight: 600;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .bestsellers-title {
+        font-size: var(--text-3xl);
+    }
+
+    .bestseller-card {
+        flex: 0 0 220px;
+    }
+
+    .bestseller-image {
+        height: 260px;
+    }
+
+    .bestsellers-header {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: var(--space-3);
+    }
+}

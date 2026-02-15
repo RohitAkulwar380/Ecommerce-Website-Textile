@@ -1,0 +1,150 @@
+/* ══════════════════════════════════════════════════════════════
+   Footer Styles — Sonnette-inspired minimal layered footer
+   ══════════════════════════════════════════════════════════════ */
+
+.footer {
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+}
+
+/* ── Newsletter Section ───────────────────────────────────── */
+.footer-newsletter {
+    padding: var(--space-12) 0;
+    border-bottom: 1px solid var(--color-border);
+}
+
+.newsletter-inner {
+    text-align: center;
+    max-width: 500px;
+    margin: 0 auto;
+}
+
+.newsletter-title {
+    font-size: var(--text-3xl);
+    color: var(--color-text);
+    margin-bottom: var(--space-6);
+}
+
+.newsletter-form {
+    display: flex;
+    align-items: center;
+    border-bottom: 1.5px solid var(--color-text);
+    padding-bottom: var(--space-2);
+}
+
+.newsletter-input {
+    flex: 1;
+    font-size: var(--text-base);
+    color: var(--color-text);
+    padding: var(--space-2) 0;
+}
+
+.newsletter-input::placeholder {
+    color: var(--color-text-light);
+}
+
+.newsletter-btn {
+    color: var(--color-text);
+    padding: var(--space-2);
+    transition: transform var(--transition-base);
+}
+
+.newsletter-btn:hover {
+    transform: translateX(4px);
+}
+
+/* ── Links Grid ───────────────────────────────────────────── */
+.footer-links-section {
+    padding: var(--space-10) 0;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: var(--space-8);
+}
+
+.footer-column-title {
+    font-family: var(--font-heading);
+    font-size: var(--text-sm);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    color: var(--color-text);
+    margin-bottom: var(--space-5);
+}
+
+.footer-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+}
+
+.footer-link {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+    transition: color var(--transition-base);
+}
+
+.footer-link:hover {
+    color: var(--color-accent);
+}
+
+/* ── Bottom Section ───────────────────────────────────────── */
+.footer-bottom {
+    border-top: 1px solid var(--color-border);
+    padding: var(--space-8) 0 var(--space-6);
+}
+
+.footer-bottom .container {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+}
+
+.footer-logo {
+    font-size: 8rem;
+    line-height: 0.85;
+    color: var(--color-subtle);
+    letter-spacing: 0.05em;
+    user-select: none;
+}
+
+.footer-copyright {
+    text-align: right;
+}
+
+.footer-copyright p {
+    font-size: var(--text-sm);
+    color: var(--color-text-light);
+}
+
+.footer-tagline {
+    font-family: var(--font-editorial);
+    font-style: italic;
+    margin-top: var(--space-1);
+    color: var(--color-accent) !important;
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .footer-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: var(--space-6);
+    }
+
+    .footer-logo {
+        font-size: 4rem;
+    }
+
+    .footer-bottom .container {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: var(--space-4);
+    }
+
+    .footer-copyright {
+        text-align: center;
+    }
+}

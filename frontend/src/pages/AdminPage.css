@@ -1,0 +1,84 @@
+/* Admin Layout */
+.admin-layout {
+    display: flex;
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    transition: background-color 0.3s ease;
+}
+
+.admin-content {
+    flex: 1;
+    margin-left: 250px;
+    /* Width of fixed sidebar */
+    padding: 2rem;
+    overflow-y: auto;
+}
+
+/* Login Page Styles */
+.admin-login-container {
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--color-bg);
+}
+
+.admin-login-box {
+    background: var(--color-surface);
+    padding: 3rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    text-align: center;
+    border: 1px solid var(--color-border);
+}
+
+.login-header {
+    margin-bottom: 2rem;
+}
+
+.login-icon {
+    margin-bottom: 1rem;
+    color: var(--color-accent);
+}
+
+.login-error {
+    background: #ffebee;
+    color: #c62828;
+    padding: 0.75rem;
+    border-radius: 4px;
+    margin-bottom: 1rem;
+    font-size: 0.9rem;
+}
+
+.login-btn {
+    width: 100%;
+    background: var(--color-cta);
+    color: var(--color-cta-text);
+    border: none;
+    padding: 0.75rem;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: 500;
+    margin-top: 1rem;
+}
+
+.login-btn:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .admin-layout {
+        flex-direction: column;
+    }
+
+    .admin-content {
+        margin-left: 0;
+        margin-top: 60px;
+        /* Adjust based on valid header height if mobile sidebar is fixed top */
+        padding: 1rem;
+    }
+}

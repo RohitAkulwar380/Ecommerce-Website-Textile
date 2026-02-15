@@ -1,0 +1,160 @@
+.hero {
+    position: relative;
+    margin-top: var(--nav-height);
+    height: calc(100vh - var(--nav-height));
+    min-height: 600px;
+    overflow: hidden;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    background: url('/ekaterina-grosheva-c6D1r0ail8o-unsplash.jpg');
+    background-size: cover;
+    background-position: center 60%;
+    background-repeat: no-repeat;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg,
+            rgba(0, 0, 0, 0.7) 0%,
+            rgba(0, 0, 0, 0.45) 50%,
+            rgba(0, 0, 0, 0.55) 100%);
+    z-index: 1;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 2;
+    height: 100%;
+    display: flex;
+    align-items: flex-end;
+    padding-bottom: var(--space-12);
+}
+
+.hero-text {
+    max-width: 700px;
+}
+
+/* ── Eyebrow ──────────────────────────────────────────────── */
+.hero-eyebrow {
+    font-family: var(--font-body);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.2em;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: var(--space-4);
+    display: block;
+}
+
+/* ── Headline ─────────────────────────────────────────────── */
+.hero-headline {
+    color: #fff;
+    margin-bottom: var(--space-5);
+}
+
+.hero-line {
+    display: block;
+    font-size: var(--text-hero);
+    line-height: 0.95;
+}
+
+.hero-line-accent {
+    display: flex;
+    align-items: center;
+    gap: var(--space-4);
+}
+
+.hero-dash {
+    font-weight: 300;
+    opacity: 0.6;
+    font-size: 0.7em;
+}
+
+/* ── Subtitle ─────────────────────────────────────────────── */
+.hero-subtitle {
+    font-size: var(--text-xl);
+    color: rgba(255, 255, 255, 0.8);
+    margin-bottom: var(--space-8);
+    max-width: 450px;
+}
+
+/* ── CTA Button ───────────────────────────────────────────── */
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-3);
+    background: #fff;
+    color: #111;
+    padding: var(--space-4) var(--space-8);
+    font-family: var(--font-heading);
+    font-size: var(--text-base);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+    transition: all var(--transition-base);
+    position: relative;
+    overflow: hidden;
+}
+
+.hero-cta::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: var(--color-accent);
+    transition: left var(--transition-slow);
+    z-index: 0;
+}
+
+.hero-cta:hover::before {
+    left: 0;
+}
+
+.hero-cta:hover {
+    color: #fff;
+}
+
+.hero-cta span,
+.hero-cta svg {
+    position: relative;
+    z-index: 1;
+}
+
+.hero-cta svg {
+    transition: transform var(--transition-base);
+}
+
+.hero-cta:hover svg {
+    transform: translateX(4px);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 768px) {
+    .hero {
+        min-height: 500px;
+    }
+
+    .hero-content {
+        padding-bottom: var(--space-8);
+    }
+
+    .hero-line {
+        font-size: var(--text-hero);
+    }
+
+    .hero-subtitle {
+        font-size: var(--text-lg);
+    }
+
+    .hero-cta {
+        padding: var(--space-3) var(--space-6);
+        font-size: var(--text-sm);
+    }
+}
